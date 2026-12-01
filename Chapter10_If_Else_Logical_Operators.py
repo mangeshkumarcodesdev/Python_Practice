@@ -15,6 +15,7 @@ if age >= 18:
     print("You can vote.")
 else:
     print("You cnnot vote.")
+
 correct_password = "1234"
 
 user_password = input("Enter Password: ")
@@ -83,6 +84,26 @@ else:
 # Print the final marks ouside the if-else block
 print("Final marks:", marks)
 
+age = 20
+
+if age >= 18:
+    print("You are an adult.")
+    print("You can vote!")
+else:
+    print("You are a minor.")
+    print("You cannot vote yet.")
+
+print("\n----------------------\n")
+
+# Example . Chacking password
+password = "python123"
+
+if password == "python123":
+    print("Login successful! Welcome.")
+else:
+    print("Error: Incorrect password!")
+
+print("\n-----------------------\n")
 
 
 # 1. and Operator Example
@@ -162,3 +183,136 @@ if day == "Sunday" or day == "Saturday":
     print("It's a weekend! No school today.")
 else:
     print("It's a working day.")
+
+# If-Else with Operators
+num = int(input("Enter a number. "))
+if num % 2 == 0:
+    print("Even")
+else:
+    print("Odd")
+
+# With Truthy and Falsy
+name = ""
+if name:
+    print("Name Entered")
+else:
+    print("name is empty")
+
+# One-line If
+age = 20
+status = "Adult" if age >= 18 else "Minor"
+print(status)
+
+# Practice
+# Example 1: If-Else
+age = 16
+if age >= 18:
+    print("Adult")
+else:
+    print("Minor")
+# Example 2: If-Elif-Else
+# Take the number as input from the user convert in to a float
+num = float(input("Enter a number: "))
+if num > 0:
+    print("The number is positive.")
+elif num < 0:
+    print("The number is negative.")
+else:
+    print("The number is zero.")
+
+# Example 3: If-Else
+# Take the number as input from the user status
+num = int(input("Enter a number: "))
+# Check if the number is even (remainder 0 when diveded by 2)
+if num % 2 == 0:
+    print("The number is even.")
+else:
+    print("The number is odd.")
+    
+# Example 4: If-Elif-else
+marks = 85
+if marks >= 90:
+    print("Grade: A")
+elif marks >= 75:
+    print("Grade: B")
+elif marks >= 60:
+    print("Grade: C")
+else:
+    print("Fail")
+
+# Example 5: If-Elif-Else with and Logical Operator
+# Take 3 numbers as input from the user
+num1 = float(input("Enter first number: "))
+num2 = float(input("Enter second number: "))
+num3 = float(input("Enter third number: "))
+
+# Compare the numbers using 'and' to find the Largest
+if num1 >= num2 and num1 >= num3:
+    print("The largest number is:", num1)
+elif num2 >= num1 and num2 >= num3:
+    print("The largest number is:", num2)
+else:
+    print("The largest number is:", num3)
+
+# Example 6: If-Else with Username and password
+username = "admin"
+password = "1234"
+if username == "admin" and password == "1234":
+    print("Login successful")
+else:
+    print("Wrong details")
+
+# Example 7: If-Elif-Else
+x = 15
+if x > 10:
+    print("A")
+elif x > 5:
+    print("B")
+else:
+    print("C")
+
+# Example 8: Nested If
+x = 15
+if x > 10:
+    print("A")
+
+    if x > 5:
+        print("B")
+
+else:
+    print("C")
+
+# Example 1: If-Else with or and in
+day = "Sat"
+# Check if the day is Sat or Sun using the 'or' operator
+if day == "Sat" or day == "Sun":
+    print("It is a weekend.")
+else:
+    print("It is a weekday.")
+
+# Check if the day is Sat or Sun using the 'in' operator
+if day in ["Sat", "Sun"]:
+    print("It is a weekend.")
+else:
+    print("It is a weekday.")
+
+# Example 2: Check the not and True and False Logical Operators
+print(not True and False)
+print(not(True and False))
+
+# Example 3: If with not and check even and odd
+x = 7
+if not x % 2 == 0:
+    print("Odd:", x)
+else:
+    print("Even:", x)
+
+# Example 4: If-Else
+# Ask the user if they have a ticket
+answer = input("Do you have a ticket? (yes/no): ")
+
+# Check if the answer is not "yes"
+if answer != "yes":
+    print("Entry denied")
+else:
+    print("Welcome")

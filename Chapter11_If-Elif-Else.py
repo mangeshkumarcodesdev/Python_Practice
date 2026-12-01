@@ -19,6 +19,18 @@ elif marks >= 60:
     print("Grade C")
 else:
     print("Fail")
+    
+# Example 3. If-Elif-Else (Multiple conditions)
+marks = 40
+
+if marks >= 90:
+    print("Grade: A+")
+elif marks >= 70:
+    print("Grade: B")
+elif marks >= 50:
+    print("Grade: C")
+else:
+    print("Grade: Fail")
 
 # Store a number in the variable 'num'
 num = -5
