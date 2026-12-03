@@ -39,6 +39,24 @@ if a > b:
     print("A is greater")
 else:
     print("B is greater")
+
+# Store the user's email address
+email = "user@mail.com"
+
+# Check if '@' exists inside the email string
+if "@" in email:
+    print("Valid email address.")
+else:
+    print("Invalid email address.")
+
+# store a username
+username =  "Rahul1234"
+
+# Check if there is NO space in the username
+if " " not in username:
+    print("Valid username.")
+else:
+    print("Username cannot contain spaces.")
     
 # Store the value 1 inside the variable 'count'
 count = 1
