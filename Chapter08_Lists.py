@@ -3,7 +3,7 @@
 fruits = ["Apple", "Banana", "Cherry", "Mango"]
 print(fruits)
 
-# Topic 2: Accessing lists from a List (Indexing)
+# Topic 2: Accessing items from a List (Indexing)
 
 fruits = ["Apple", "Banana", "Mango", "Cherry"]
 
@@ -17,8 +17,8 @@ fruits = ["Apple", "Banana", "Mango", "Cherry"]
 fruits.append("Orange")
 print("Updated list:", fruits)
 
-colors = ["Red", "Grean", "Blue"]
-colors.append("Yello")
+colors = ["Red", "Green", "Blue"]
+colors.append("Yellow")
 print("All colors:", colors)
 
 # Topic 4: Removing items
@@ -46,13 +46,13 @@ names.sort()
 
 print("sorted names:", names)
 
-citys = ["Azamgarh", "Lucknow", "Gorakhpur", "Meerut", "Varansasi"]
-total_citys = len(citys)
-print("Total citys:", total_citys)
-citys.sort()
-print("Sorted total citys:", citys)
+cities = ["Azamgarh", "Lucknow", "Gorakhpur", "Meerut", "Varansasi"]
+total_cities = len(cities)
+print("Total cities:", total_cities)
+cities.sort()
+print("Sorted total cities:", cities)
 
-# Topic 8: Shopping a list
+# Topic 8: Creating a list
 fruits = ["apple", "banana", "mango"]
 numbers = [10, 20, 30, 40]
 mixed = ["Mangesh", 22, 5.6, True]
@@ -100,7 +100,7 @@ print(fruits)
 del fruits[0]              # delete by index
 fruits.clear()             # empty the whole list
 
-# Topic 13: Build-in Methods and Functions
+# Topic 13: Built-in Methods and Functions
 nums = [5, 3, 5, 8, 5]
 print(nums.count(5))
 print(nums.index(8))
@@ -126,8 +126,8 @@ print(nums)
 fruits = ["apple", "banana", "mango"]
 
 # Way 1: go through each item
-for fruits in fruits:
-    print(fruits)
+for fruit in fruits:
+    print(fruit)
 
 # Way 2: use index with range and len
 for i in range(len(fruits)):        # Ascending List Element Using Index and For Loop
