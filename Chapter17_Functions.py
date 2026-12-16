@@ -133,6 +133,7 @@ low, high = min_max([4, 1, 9])
 print(low, high)
 
 # 5. Variable of scope
+# Structure 1: Local Variable Example
 x = 10
 def change():
     x = 5            # a new local x, only inside the function
@@ -140,6 +141,49 @@ def change():
 
 change()
 print(x)             # 10, the outside x is untouched
+
+# Structure 2: Local Variable Example
+def my_room():
+    # This variable is local to my_room()
+    glass = "Water"
+    print("Inside function:", glass)
+
+my_room()
+
+# trying to use it outside will cause an error
+# print(glass) # NameError: name 'glass' is not defined
+
+# Structure 3: Reading a global Variable
+# Define outside (Global)
+tax_rate = 18
+
+def show_tax(price):
+    # Reading global variable inside function
+    total = price + (price * tax_rate / 100)
+    print("Total price with tax:", total)
+
+show_tax(100)
+
+# Structure 4: Modifying a Global Variable
+# Global variable
+score = 0
+def add_points():
+    # Tell Python to use the global variable 'score'
+    global score
+    score = score + 10
+    print("Inside function, score is:", score)
+
+add_points()
+print("Outside function, score is:", score)
+
+# Strcture 5:... Global Variable
+balance = 100
+def deposite(amount):
+    global balance
+    balance = balance + amount
+
+deposite(500)
+print("New Balance:", balance)
 
 # 6. Using an if statement and a loop inside a function
 def is_even(n):
@@ -154,22 +198,156 @@ def factorial(n):
     return result
 
 print(factorial(5))
+# Concept 1:.. Syntax of def and Structure
+# Function Definition (Define a basic Function)
+def say_hello():
+    print("Hello! Welcome to Python.")
 
-# Q1... Define a function
+# Call the function
+say_hello()
+say_hello()
+
+# Define a function with one parameter
+def greet_user(name):
+    print("Hello,", name, "! How are you?")
+
+# Call the function with one argument
+greet_user("Mangesh")
+greet_user("Rahul")
+
+# Define a function that returns a value with two parameter
+def add_number(a, b):
+    total = a + b
+    return total
+
+# Store the returned value in a variable
+my_result = add_number(10, 5)
+print("The sum is:", my_result)
+# Concept 1: Default Parameter Example
+# 'name' has a default value of "Guest"
+def greet(name="Guest"):
+    print("Hello,", name)
+
+# Calling without argument (uses default)
+greet()
+
+# Calling with argument (overrides default)
+greet("Mangesh")
+
+# Concept 2: Keyword Arguments Example
+def student_info(name, city):
+    print("Name:", name, "|City:", city)
+
+# Normal call (order matters)
+student_info("Mangesh", "Azamgarh")
+
+# Key call (order does not matter because names are specified)
+student_info(city="Azamgarh", name="Mangesh")
+
+# Concept 3:...
+def order_pizza(size="Medium", topping="Cheese"):
+    print(f"Order: {size} pizza with {topping}")
+
+# Normal call (uses default values)
+order_pizza()
+
+# Key call (order does not matter because names are specified)
+order_pizza(topping="Paneer", size="Large")
+
+# Concept 4: *args Example
+# Collects any number of positional arguments into a tuple
+def sum_all(*numbers):
+    print("Received numbers as a tuple:", numbers)
+
+    total = 0
+    for n in numbers:
+        total = total + n
+    return total
+
+# calling with differnt number of arguments
+print("sum 1:", sum_all(5, 10))
+print("Sum 2:", sum_all(1, 2, 3, 4, 5))
+
+# concept 5: **kwargs Example
+# Collects any number of keyword arguments into a dictionary
+def student_profile(**details):
+    print("Received details as a dectionary:", details)
+
+    for key, value in details.items():
+        print(f"{key}: {value}")
+
+# calling with different keyword arguments
+student_profile(name="Mangesh", age=22)
+print("---")
+student_profile(name="Rahul", city="Azamgarh", course="Python")
+
+# Concept 6: Combining all three
+def make_bill(customer_name, *items, **extra_charges):
+    print("Customer:", customer_name)
+    print("Items:", items)
+    print("Extra charges:", extra_charges)
+
+make_bill("Mangesh", "Pizza", "Burger", delivery_fee=50, tax=18)
+
+# Q1:... *args Task - Multiply all given numbers 
+def multiply_all(*nums):
+    """Multiplies all given numbers and returns the result."""  # Docstring
+    result = 1
+    for n in nums:
+        result = result * n  # Multiply each number with result
+    return result
+
+# Test the function
+print("Product 1:", multiply_all(2, 3, 4))
+print("Product 2:", multiply_all(5, 6))
+
+# Q2:... **kmargs Task - Display all keyword settings
+def show_settings(**options):
+    """"Prints all given setting as key-value pairs."""        # Docstring
+    for key, value in options.items():
+        print(f"Setting -> {key} = {value}")
+
+# Test the function
+show_settings(theme="dark", font_size=14)
+
+# Q1:... Define a basic function that prints 'Star' and 'Exit'
+def show_menu():
+    print("Start")
+    print("Exit")
+    
+show_menu()
+
+# Q2:... Define a function with one parameter
+def welcome(city):
+    print("Welcome to", city)
+
+# Call the function directly (since it only prints)
+welcome("Azamgarh")
+
+# Q3:... Define a function that returns a value with one parameter
+def square(number):
+    total = number * number
+    return total
+
+# store the returned value in a variable
+my_store_value = square(5)
+print("Result:", my_store_value)
+
+# Q4:... Define a function
 def greet(name):
     print("Hello", name)
 
 greet("Mangesh")
 greet("Rahul")
 
-# Q2... Define a function
+# Q5:... Define a function
 def add(a, b):
     return a + b
 # call the function and print the result
 result = add(10, 20)
 print(result)
 
-# Q4... Is_even(n)
+# Q4:... Is_even(n)
 def is_even(n):
     # Return True if n is divisible by 2 with no remainder, otherwise False
     return n % 2 == 0
@@ -178,7 +356,7 @@ def is_even(n):
 print(is_even(14))       # Expected output: True
 print(is_even(7))        # Expected output: False
 
-# Q5... power(base, exp=2)
+# Q5:... power(base, exp=2)
 def power(base, exp=2):
     # Raise base to the power of exp (defaults to 2)
     return base ** exp
@@ -189,7 +367,7 @@ print(power(5))
 # Run with custom exponent (exp=3 -> 2 ** 3)
 print(power(2, 3))
 
-# Q7... factorial(n)
+# Q7:... factorial(n)
 def factorial(n):
     # Start result with 1 (multiplying by 0 would always give 0)
     result = 1
@@ -203,7 +381,7 @@ def factorial(n):
 # Test the function with 5
 print(factorial(5))
 print(factorial(3))
-# Q8...
+# Q8:...
 def sum_avg(nums):
     # Return 0, 0 if the list is empty to avoid division by zero error
     if not nums:
@@ -226,7 +404,7 @@ list_sum, list_avg = sum_avg(numbers)
 print("Sum:", list_sum)
 print("Average:", list_avg)
 
-# Q1... Define a function named 'multiply' with one required parameter (a)
+# Q9:... Define a function named 'multiply' with one required parameter (a)
 # and one default parameter (b=10)
 def multiply(a, b=10):
     # Multiply a and b, then send the result back
@@ -240,7 +418,7 @@ print(result1)
 result2 = multiply(5, 2)
 print(result2)
 
-# Q2... Define  a function named min_max that takes a list of numbers as input
+# Q10... Define  a function named min_max that takes a list of numbers as input
 def min_max(nums):
     # Return the smallest and largest numbers together as a tuple
     return min(nums), max(nums)
