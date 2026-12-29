@@ -211,3 +211,90 @@ sq = Square("Red", 4)
 # Printing color and area
 print("Color:", sq.color)
 print("Area:", sq.area())
+
+# Topic 9: Method overriding
+class Bird:
+    def sound(self):
+        print("Bird makes a sound")
+
+class Parrot(Bird):
+    # same method name, new word
+    def sound(self):
+        print("Parrot says Hello")
+
+b = Bird()
+p = Parrot()
+b.sound()
+p.sound()
+
+# Topic 10: Polymorphism with a loop
+class Cow:
+    def sound(self):
+        print("Cow says Moo")
+
+class Cat:
+    def sound(self):
+        print("Cat says Meow")
+
+# one line of code works for both objects
+for animal in [Cow(), Cat()]:
+    animal.sound()
+    
+# Q5:... Print len with list
+print(len("Mangesh"))       # 7
+print(len([10, 20, 30]))    # 3
+
+# Q6:... Teacher and Doctor class in work() method
+class Teacher:
+    def work(self):
+        print("Teacher teaches")
+
+class Doctor:
+    def work(self):
+        print("Doctor treats patients")
+
+# Creating objects of both classes
+t = Teacher()
+d = Doctor()
+
+# Calling work()on both objects
+t.work()
+d.work()
+
+# Q7:... for loop from work()
+class Teacher:
+    def work(self):
+        print("Teacher teaches")
+
+class Doctor:
+    def work(self):
+        print("Doctor treats patients")
+
+# Putting both objects in a list
+people = [Teacher(), Doctor()]
+
+# Calling work() for each object using a for loop
+for person in people:
+    person.work()
+
+# Q8:... Payment, UPI, and Cash classes (Method Overriding and pass)
+class Payment:
+    def pay(self):
+        print("Payment done")
+
+class UPI(Payment):
+    # Overriding Parent's pay() method
+    def pay(self):
+        print("Paid by UPI")
+
+class Cash(Payment):
+    # Empty child class inheriting everything from Payment
+    pass
+
+# Creating objects of both child classes
+u = UPI()
+c = Cash()
+
+# Calling pay() on both objects
+u.pay()
+c.pay()
