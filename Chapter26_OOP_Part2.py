@@ -298,3 +298,163 @@ c = Cash()
 # Calling pay() on both objects
 u.pay()
 c.pay()
+
+# Topic 3:... Encapsulation
+# Topic 1: Private variable
+class Account:
+    def __init__(self, balance):
+        self.__balance = balance        # private variable
+
+    def show_balance(self):
+        print("Balance:", self.__balance)
+
+a1 = Account(1000)
+a1.show_balance()
+# print(a1.__balance)       # this line gives attributeError
+
+# Topic 2: Private variable using double underscore
+class BankAccount:
+    def __init__(self, owner, balance):
+        self.owner = owner          # Publice variable
+        self.__balance = balance    # Private variable (starts with __)
+
+    def show_balance(self):
+        # Private variable is accessible inside the class
+        print("Current balance:", self.__balance)
+
+# Create object
+acc = BankAccount("Mangesh", 1000)
+
+# Public variable can be accessed directly
+print("Owner:", acc.owner)
+
+# Private variable cannot be accessed directly
+# print(acc.__balance)  # This will raise AttributeError
+
+# Use the class method instead
+acc.show_balance()
+ 
+# Topic 3:... Getter and Setter with validation
+class BankAccount:
+    def __init__(self, balance):
+        self.__balance = balance        # private variable
+    # Getter: safe way to read balance
+    def get_balance(self):
+        return self.__balance
+
+    # Setter: safe way to update balance with rule
+    def deposit(self, amount):
+        if amount > 0:
+            self.__balance = self.__balance + amount
+            print(f"Deposited {amount}. New balance: {self.__balance}")
+        else:
+            print("Invalid amount! Deposit must be positive.")
+
+# Create object
+acc = BankAccount(1000)
+
+# Read using getter
+print("Balance:", acc.get_balance())
+
+# Update using safe method (valid and invalid examples)
+acc.deposit(500)        # Valid
+acc.deposit(-200)       # Blocked by validation rule
+
+# Topic 4: Getter and setter
+class Person:
+    def __init__(self, age):
+        self.__age = age
+
+    # getter: returns the value
+    def get_age(self):
+        return self.__age
+
+    # setter: changes the value only if it is valid
+    def set_age(self, age):
+        if age > 0:
+            self.__age = age
+        else:
+            print("Invalid age")
+
+p1 = Person(22)
+print(p1.get_age())
+p1.set_age(23)
+print(p1.get_age())
+p1.set_age(-5)
+print(p1.get_age())
+
+# Q9, Q10, Q11:... Mobile class name method of Private variable
+class Mobile:
+    def __init__(self, price):
+        # Double underscore (__) makes __price a private attribute
+        self.__price = price
+
+    def show_price(self):
+        # Private attributes can be accessed inside class methods
+        print("Mobile price is:", self.__price)
+
+    # getter: return the value
+    def get_price(self):
+        # Returns the private price so it can be used outside the class
+        return self.__price
+    
+    def set_price(self, price):
+        # Update price only if it is greater than 0
+        if price > 0:
+            self.__price = price
+        else:
+            print("Invalid price")
+            
+# Create an object of the Mobile class
+m1 = Mobile(15000)
+print("Initial price:", m1.get_price())
+
+# Valid update (greater than 0)
+m1.set_price(18000)
+print("Updated price:", m1.get_price())
+
+# Invalid update (0 or negative)
+m1.set_price(-500)
+print("Print after invalid update:", m1.get_price())
+
+# Access the private price through the public method
+m1.show_price()
+
+# Direct access from outside the class will raise an AttributeError:
+# print(m1.__price)
+
+# Option 1: Store the returned value in a variable and print it
+price = m1.get_price()
+print("Returned price:", price)
+
+# Option 2: Print the returned value directly
+print(m1.get_price())
+
+# Q 12:... Method of Encapsulation
+class Wallet:
+    def __init__(self):
+        # Private attribute initialized with 500
+        self.__money = 500
+
+    def spend(self, amount):
+        # Deduct money only if enough balance is available
+        if amount <= self.__money:
+            self.__money -= amount
+        else:
+            print("Not enough money")
+
+    def get_money(self):
+        # Return the remaining private balance
+        return self.__money
+
+# Create a Wallet object
+w = Wallet()
+
+# First spend: 200 is available, so balance becomes 300
+w.spend(200)
+
+# Second spend: 400 is more than remaining 300, so it prints an error massage
+w.spend(400)
+
+# Print the final remaining balance
+print(w.get_money())
